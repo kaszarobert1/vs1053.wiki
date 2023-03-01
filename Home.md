@@ -6,7 +6,7 @@ Ugye a VSWriteRegister-rel tudom írni az adatlapon bemutatott regisztereket. Ne
 <p>Most a write és az adatlap alapján ezt sikerült összehoznom.</p>
 <p>Ez volt a write:</p>
 <p>
-   void VSWriteRegister(unsigned char addressbyte, unsigned char highbyte, unsigned char lowbyte) {<Br/>
+  <i> void VSWriteRegister(unsigned char addressbyte, unsigned char highbyte, unsigned char lowbyte) {<Br/>
       while (!digitalRead(VS_DREQ)) ; //Wait for DREQ to go high indicating IC is available<Br/>
       digitalWrite(VS_XCS, LOW); //Select control<Br/>
       //SCI consists of instruction byte, address byte, and 16-bit data word.<Br/>
@@ -17,6 +17,7 @@ Ugye a VSWriteRegister-rel tudom írni az adatlapon bemutatott regisztereket. Ne
       while (!digitalRead(VS_DREQ)) ; //Wait for DREQ to go high indicating command is complete<Br/>
       digitalWrite(VS_XCS, HIGH); //Deselect Controlv
     }<Br/>
+</i>
 
 </p>
 <p>Ez lett a read:</p>

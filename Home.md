@@ -1,4 +1,4 @@
-<h1>SPI-os midiGM szintetizátort VS1053-al</h1>
+<h2>SPI-os midiGM szintetizátort VS1053-al</h2>
 
 <p>Ugye alapból a <a href="https://www.hestore.hu/search.php?q=vs1053">vs1053</a>-hoz lehet két függvénytárat letölteni pl. van egy 1053sdfat függvénytár Arduino-ra, illetve az Adafruit-os. Körülbelül mindkettő ugyanazt csinálja, hogy mp3-lejátszót csinál az eszközből, ami nekem nem nagyon jön be.
 Ezen az oldalon egy SPI-os midiGM szintetizátort csinálnak belőle, ami nekem nagyon megtetszett. Illetve nem használ külső függvénytárat! Alapból a szabványos SPI-os kommunikációt használja, és a VSWriteRegister, és a VSLoadUserCode függvényei a hardverspecifikusak.

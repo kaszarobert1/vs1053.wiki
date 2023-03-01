@@ -22,7 +22,7 @@ Ugye a VSWriteRegister-rel tudom írni az adatlapon bemutatott regisztereket. Ne
 </p>
 <p>Ez lett a read:</p>
 
-   
+  <i> 
 unsigned int VSReadregister(unsigned char reg)<br/>
     {<br/>
       unsigned char inHigh;<br/>
@@ -38,7 +38,7 @@ unsigned int VSReadregister(unsigned char reg)<br/>
       digitalWrite(VS_XCS, HIGH); //Deselect Control<br/>
       return (unsigned short)(inHigh<<8)+inLow;<br/>
    }
-
+</i>
 
 
 <p>Kis különbség van a típusokban. Ugye a write egy alsó és egy felső bájtot kap meg. A read viszont egy int típusú adattal tér vissza. Mivel 16bites regiszterekről van szó, ezért ez megfelelőnek tűnik így. </p>

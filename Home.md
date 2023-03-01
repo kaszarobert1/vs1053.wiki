@@ -21,26 +21,26 @@ Ugye a VSWriteRegister-rel tudom írni az adatlapon bemutatott regisztereket. Ne
 
 </p>
 <p>Ez lett a read:</p>
-<p>
-   `
- unsigned int VSReadregister(unsigned char reg)
-    {
-      unsigned char inHigh;
-      unsigned char inLow;
-       while (!digitalRead(VS_DREQ)) ; //Wait for DREQ to go high indicating IC is available
-      digitalWrite(VS_XCS, LOW); //Select control
-      //SCI consists of instruction byte, address byte, and 16-bit data word.
-      SPI.transfer(VS_READ_COMMAND); //Read instruction
-      SPI.transfer(reg);
-      inHigh=SPI.transfer(0xff);
-      inLow=SPI.transfer(0xff);
-      while (!digitalRead(VS_DREQ)) ; //Wait for DREQ to go high indicating command is complete
-      digitalWrite(VS_XCS, HIGH); //Deselect Control
-      return (unsigned short)(inHigh<<8)+inLow;
-    }
-`
 
-</p>
+   
+` unsigned int VSReadregister(unsigned char reg)`
+    `{`
+      `unsigned char inHigh;`
+      `unsigned char inLow;`
+       `while (!digitalRead(VS_DREQ)) ; //Wait for DREQ to go high indicating IC is available`
+      `digitalWrite(VS_XCS, LOW); //Select control`
+      `//SCI consists of instruction byte, address byte, and 16-bit data word.`
+      `SPI.transfer(VS_READ_COMMAND); //Read instruction`
+      `SPI.transfer(reg);`
+      `inHigh=SPI.transfer(0xff);`
+      `inLow=SPI.transfer(0xff);`
+      `while (!digitalRead(VS_DREQ)) ; //Wait for DREQ to go high indicating command is complete`
+      `digitalWrite(VS_XCS, HIGH); //Deselect Control`
+      `return (unsigned short)(inHigh<<8)+inLow;`
+    `}`
+
+
+
 <p>Kis különbség van a típusokban. Ugye a write egy alsó és egy felső bájtot kap meg. A read viszont egy int típusú adattal tér vissza. Mivel 16bites regiszterekről van szó, ezért ez megfelelőnek tűnik így. </p>
 <p>Ugye kiolvastam az SCIMODE regiszter értékét és ezt kaptam:
 B0100100000000000

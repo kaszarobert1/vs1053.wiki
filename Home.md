@@ -52,10 +52,12 @@ Az adatlapon írtak szerint sikerült is beállítanom nagyobb frekvenciára. Az
 A következő kódot küldtem el a regiszternek:
 </p>
 <p>
-    VSWriteRegister(0x03, B01001000,B01000000);
-    Serial.println("regiszterművelet");
-    int data=VSReadregister(0x3);
-    Serial.println(data);
+<i>
+    VSWriteRegister(0x03, B01001000,B01000000);<br/>
+    Serial.println("regiszterművelet");<br/>
+    int data=VSReadregister(0x3);<br/>
+    Serial.println(data);<br/>
+</i>
 </p>
 <p>
 <p>A kiolvasás visszaadta a beállított értéket. A változás egyébként nem annyira szembetűnő a működésen, de nem csuklik meg a MIDI dob egyidejű lejátszáskor, ha másik MIDI csatorna hangszerén játszom. </p>
